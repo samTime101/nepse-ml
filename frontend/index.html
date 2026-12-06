@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEPSE Market Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NEPSE / LIVE MARKET</p>
+        <h1>Market dashboard</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="status" id="status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Loading live data…</span>
+        </div>
+        <button class="refresh" id="refreshButton" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <p class="notice" id="notice" hidden></p>
+
+    <section class="index-card" aria-label="NEPSE Index">
+      <div>
+        <p class="card-label">NEPSE INDEX</p>
+        <p class="index-value" id="indexValue">—</p>
+        <p class="index-change" id="indexChange">—</p>
+      </div>
+      <dl class="index-meta">
+        <div>
+          <dt>Day high</dt>
+          <dd id="indexHigh">—</dd>
+        </div>
+        <div>
+          <dt>Day low</dt>
+          <dd id="indexLow">—</dd>
+        </div>
+        <div>
+          <dt>Last updated</dt>
+          <dd id="updatedAt">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="summary-grid" id="summaryGrid" aria-label="Market summary"></section>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Top gainers</h2>
+          <span class="pill gain">▲</span>
+        </div>
+        <ol class="movers" id="gainersList"></ol>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Top losers</h2>
+          <span class="pill loss">▼</span>
+        </div>
+        <ol class="movers" id="losersList"></ol>
+      </section>
+    </div>
+
+    <section class="panel table-panel">
+      <div class="panel-head table-head">
+        <h2>All stocks <span class="count" id="stockCount"></span></h2>
+        <label class="search">
+          <span class="sr-only">Search stocks</span>
+          <input id="searchInput" type="search" placeholder="Search symbol or company…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Company</th>
+              <th class="num">LTP</th>
+              <th class="num">Change</th>
+              <th class="num">Volume</th>
+            </tr>
+          </thead>
+          <tbody id="stockRows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="emptyState" hidden>No stocks match your search.</p>
+    </section>
+
+    <footer>
+      Live data from NEPSE via AsyncNepse. Cached for 30 seconds.
+    </footer>
+  </main>
+</body>
+</html>

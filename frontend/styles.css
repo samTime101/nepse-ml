@@ -1,0 +1,158 @@
+:root {
+  --border: #d9dde3;
+  --muted: #667085;
+  --bg: #f7f8fa;
+  --green: #087f5b;
+  --red: #c92a2a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #1d2433;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.shell { width: min(1000px, 100% - 32px); margin: 0 auto; padding: 24px 0 32px; }
+
+.topbar, .panel-head, .index-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.topbar { margin-bottom: 16px; }
+.topbar-actions, .status, .index-meta { display: flex; align-items: center; gap: 12px; }
+
+.eyebrow, .card-label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+h1 { margin: 0; font-size: 28px; }
+
+.status { gap: 6px; color: var(--muted); font-size: 13px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.status.is-live .status-dot { background: var(--green); }
+.status.is-error .status-dot { background: var(--red); }
+
+.refresh {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.refresh:disabled { cursor: wait; opacity: 0.5; }
+
+.notice {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #f1aeb5;
+  border-radius: 6px;
+  background: #fff5f5;
+  color: var(--red);
+  font-size: 13px;
+}
+
+.index-card, .panel, .summary-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+.index-card { padding: 16px; margin-bottom: 16px; }
+.index-value { margin: 0; font-size: 36px; font-weight: 700; }
+.index-change { margin: 4px 0 0; font-weight: 600; }
+.index-meta { gap: 24px; margin: 0; }
+.index-meta dt { color: var(--muted); font-size: 12px; }
+.index-meta dd { margin: 2px 0 0; font-size: 14px; }
+
+.summary-grid, .two-col { display: grid; gap: 12px; margin-bottom: 16px; }
+.summary-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.two-col { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.summary-card { padding: 12px; }
+.summary-card .label { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+.summary-card .value { margin: 0; font-size: 20px; font-weight: 600; }
+
+.panel { overflow: hidden; }
+.panel-head { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.panel-head h2 { margin: 0; font-size: 14px; }
+.count { color: var(--muted); font-size: 12px; font-weight: 400; }
+.search input {
+  width: 220px;
+  max-width: 60vw;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.movers { list-style: none; margin: 0; padding: 0; }
+.mover {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid #edf0f3;
+}
+.mover:first-child { border-top: 0; }
+.rank { color: var(--muted); font-size: 12px; }
+.mover-symbol { margin: 0; font-size: 13px; font-weight: 600; }
+.mover-company {
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mover-price { font-size: 13px; }
+.change-badge { min-width: 60px; font-size: 12px; font-weight: 600; text-align: right; }
+.positive { color: var(--green); }
+.negative { color: var(--red); }
+
+.table-wrap { max-height: 520px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  position: sticky;
+  top: 0;
+  padding: 9px 14px;
+  background: #f1f3f5;
+  font-size: 11px;
+  text-align: left;
+  text-transform: uppercase;
+}
+td { padding: 9px 14px; border-top: 1px solid #edf0f3; }
+.num { text-align: right; }
+.company {
+  max-width: 340px;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.empty { padding: 24px; color: var(--muted); text-align: center; }
+footer { margin-top: 20px; color: var(--muted); font-size: 12px; text-align: center; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .mover { grid-template-columns: 20px minmax(0, 1fr) auto; }
+  .mover-price { display: none; }
+  .index-value { font-size: 30px; }
+}
