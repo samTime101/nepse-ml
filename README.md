@@ -72,4 +72,23 @@ API:
 - `GET /api/health`
 - `GET /api/dashboard`
 
-## TRAIN TEST AND SIMULATE
+## TRAIN AND TEST
+
+### LambdaRank (1-day)
+
+`train.py` trains a LightGBM LambdaRank model on the 169 features in
+`cleaned/features.csv`. It uses the next-day return as a per-date percentile
+relevance label, splits the dates 70/15/15 into train/validation/test, and saves
+the ranker to `models/lambdarank_1d.pkl`.
+
+`test.py` loads that model, evaluates it on the held-out dates (IC,
+NDCG@5, top-5 return), and prints the top 5 stocks for the latest date.
+Use `python test.py --date YYYY-MM-DD` to compare the model's top 5 with
+the actual ranks on a past date.
+
+```bash
+python train.py
+python test.py
+```
+
+`lightgbm` and `joblib` are listed in `requirements.txt`.
